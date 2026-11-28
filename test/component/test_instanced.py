@@ -193,7 +193,7 @@ def test_a_reduced_section_is_drawn_whole_and_its_frame_holds_its_interior():
     interior's by display id (owner -1, owner_ids), the same triangles as the unreduced plant's; metafspm's frame
     writes the interior as display rows (its Cells, Layers and Compartments, linked to the section), the mesh's
     triangles on them; from_frame gives the reduced plant back."""
-    from openalea.metafspm.io.encoding3d import DISPLAY_ONLY, from_frame, to_frame
+    from openalea.metafspm.io.ecobox import DISPLAY_ONLY, from_frame, to_frame
     from openalea.metafspm.solve.reduction import Reduction, is_display_id
     full = initiated(planting([Planting()], None, {"instanced_anatomy": True, "soil_node": True}), SmallRootSystem,
                      Anatomy).data_structure
@@ -231,8 +231,8 @@ def test_reduced_sections_are_instances_of_their_full_templates():
     (display_instances: its protoplasts once, in the section's plane, and its segment's transform), placed where
     display_triangles draws it; the template's nodes are the full template's Compartments with their tissue; no
     interior row in the frame, no reduced section in its display mesh."""
-    from openalea import encoding3d
-    from openalea.metafspm.io.encoding3d import DISPLAY_ONLY, from_frame, to_frame
+    from openalea import ecobox
+    from openalea.metafspm.io.ecobox import DISPLAY_ONLY, from_frame, to_frame
     from openalea.metafspm.solve.reduction import Reduction
     reduction = Reduction(where={"label": "RootSegment"}, ports="GranapAnatomy.conduits",
                           keep="GranapAnatomy.soil_nodes")
@@ -247,7 +247,7 @@ def test_reduced_sections_are_instances_of_their_full_templates():
     assert sorted(sections.columns["owner"].tolist()) == sorted(owner for owner, _ in groups.values())
     assert DISPLAY_ONLY not in plant.entity_set("Compartment").columns
     assert type(anatomy).__name__ not in {mesh.name for mesh in plant.meshes}    # every section reduced here
-    placed = encoding3d.placed_meshes(frame, plant, sections)
+    placed = ecobox.placed_meshes(frame, plant, sections)
     corners = placed.positions[placed.triangles]
     assert corners.shape == drawn.vertices.shape
     np.testing.assert_allclose(np.sort(corners.reshape(-1)), np.sort(drawn.vertices.reshape(-1)), atol=1e-12)

@@ -1190,7 +1190,7 @@ class GranapAnatomy(StructuralComponent):
 
     def display_triangles(self, where=None):
         """
-        The sections drawn for display (encoding3d frames, viewers), not for light models (triangles() stays the
+        The sections drawn for display (EcoBox frames, viewers), not for light models (triangles() stays the
         architecture's): each segment's section, flat, across the middle of the segment, perpendicular to it; each
         protoplast its cell's polygon, triangulated (coupling.geometry.Triangles, each triangle its node index). A
         segment is placed by its ends (x1 ... z2) when the architecture gives them, else along a straight axis from its
@@ -1199,7 +1199,7 @@ class GranapAnatomy(StructuralComponent):
 
         A reduced section (the plant model's reduction: its kept nodes only in the DataStructure) is drawn whole: its
         interior's protoplasts too, owned by no node (owner -1) but by their display ids (owner_ids:
-        solve.reduction.display_ids), which metafspm's encoding3d frames write as display rows with the reduced
+        solve.reduction.display_ids), which metafspm's EcoBox frames write as display rows with the reduced
         system's unknown recovered (MECHA's psi); with *where*, when one of its kept nodes is wanted.
         """
         from openalea.metafspm.coupling.geometry import Triangles
@@ -1261,7 +1261,7 @@ class GranapAnatomy(StructuralComponent):
     def display_instances(self, owners):
         """
         The reduced sections among the segments *owners* (the plant model's reduction: their kept nodes only in the
-        DataStructure) drawn as instances of their full templates, for metafspm's encoding3d frames
+        DataStructure) drawn as instances of their full templates, for metafspm's EcoBox frames
         (display="instances", the default): each full template's protoplasts once, its cells' polygons triangulated
         flat in the section's own plane (x, y in m, z 0), each triangle owned by its protoplast's row in the full
         template; each segment's transform placing it as display_triangles draws it (across the middle of the
