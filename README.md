@@ -22,7 +22,7 @@ mamba install -c conda-forge -c openalea3 openalea.granap
 ```
 or add `openalea.granap` to your environment's requirements. It brings
 [metafspm](https://github.com/openalea/metafspm) (`openalea.metafspm`) and, through it,
-[encoding3d](https://github.com/openalea/encoding3d).
+[ecobox](https://github.com/openalea/ecobox).
 
 Then compile the numba kernels once (GRANAP's, metafspm's and the other installed ports'; a first run otherwise spends
 time compiling them):
