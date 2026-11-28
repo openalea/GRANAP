@@ -9,7 +9,7 @@ GRANAP's components, rendered from their declarations (their variables by kind, 
 of its segment and perpendicular to it. Each protoplast is its cell's polygon, triangulated once per template. The
 segment is placed by its ends (``x1`` ... ``z2``, optional inputs: on the DataStructure only when the architecture
 gives them); otherwise, as with ``RootAxis`` and ``Needle``, along a straight axis from the plant's position. These shapes are for display only: metafspm's
-encoding3d export writes them as a mesh of their own, which ParaView colours by any Compartment variable (tissue, water
+EcoBox export writes them as a mesh of their own, which ParaView colours by any Compartment variable (tissue, water
 potential, ...). Light models keep the architecture's triangles. They are computed when asked (a frame written), not
 at each step.
 
@@ -23,7 +23,7 @@ only its conduits, its soil node and a blade's vapour path in the DataStructure)
   middle: where ``display_triangles`` draws it). The frame writes an instance set ``GranapAnatomy``: per segment its
   transform and its kept nodes' ``psi``; once per template and per archetype (shared parts, ``frames/parts``), the shape
   with the template's protoplasts and walls (tissue, ...) and the archetype's recovery operator; ``psi`` on every
-  protoplast is a derived field, rebuilt by encoding3d (``encoding3d.evaluate``) or ParaView (Select at scale) for
+  protoplast is a derived field, rebuilt by EcoBox (``ecobox.evaluate``) or ParaView (Select at scale) for
   the sections chosen. A display frame of use case 1 (one plant drawn, day 3) is 0.8 MB instead of 33 MB.
 - ``"full"``: the interior's protoplasts owned by their display ids (metafspm's ``solve.reduction.display_ids``),
   which the frame writes as display rows of the Compartments (``metafspm_display_only``), their values the reduced
