@@ -9,7 +9,8 @@ distance_from_tip: SegmentArchitecture), which GranapAnatomy reads as inputs:
                     root_laterals: [[bearer segment's index, [[radius, length, distance_from_tip], ...]], ...]
                     root_growth:   [[axis, radius, length], ...]: at each step, a new segment at the tip of each
                                    axis listed (0 the main root, 1, 2, ... the laterals in root_laterals' order)
-    Needle        one leaf organ (a needle) of leaf elements, base to tip
+    Needle        one leaf organ (a needle) of leaf elements, base to tip, each with its green area (its lateral
+                  surface, 2π × radius × length: what a gas-exchange model's fluxes per area apply to)
                     leaf_elements: n (1), leaf_element_length (2e-4), leaf_radius (0.6e-3)
 
     class RootAnatomies(CompositeModel):
@@ -123,7 +124,12 @@ class RootAxis(SegmentArchitecture):
 @dataclass
 class Needle(SegmentArchitecture):
     """One needle: a leaf organ of leaf elements, base to tip (scenario: leaf_elements, leaf_element_length,
-    leaf_radius)."""
+    leaf_radius), each with its green area, its lateral surface (2π × radius × length; Adel's elements declare
+    theirs alike)."""
+    green_area: float = state_variable(unit="m2", description="the element's green area (its lateral surface)",
+                                       default=0., scale=SCALES.SubOrgan, kind="descriptor",
+                                       references="stand-in architecture")
+
     scenario_keys = ("leaf_elements", "leaf_element_length", "leaf_radius")
 
     @classmethod
@@ -132,5 +138,6 @@ class Needle(SegmentArchitecture):
         n, length, radius = int(p.get("leaf_elements", 1)), p.get("leaf_element_length", 2e-4), p.get("leaf_radius",
                                                                                                         0.6e-3)
         organ = mtg.add_organ(plant, "Leaf", complex_label="Shoot")
-        segment_chain(mtg, organ, mtg.labels.SubOrgan.LeafElement,
-                      [(radius, length, (n - 1 - i) * length) for i in range(n)])
+        elements = segment_chain(mtg, organ, mtg.labels.SubOrgan.LeafElement,
+                                 [(radius, length, (n - 1 - i) * length) for i in range(n)])
+        mtg.set_values("green_area", elements, [2 * np.pi * radius * length] * n)

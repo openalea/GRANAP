@@ -45,6 +45,29 @@ def test_a_lateral_is_joined_to_the_segment_it_branches_on():
     assert junctions.sum() > 0 and set(np.unique(data_structure.get("tissue")[view.head[junctions]])) >= {"metaxylem", "phloem"}
 
 
+def test_a_needles_elements_carry_their_green_area():
+    """Needle's elements declare their green area, their lateral surface 2π r L (a gas-exchange model's fluxes per area
+    apply to it, as Adel's elements' green_area)."""
+    import numpy as np
+    from openalea.metafspm import CompositeModel, Scene
+    from openalea.metafspm.scene.population import Planting, planting
+    from openalea.granap.metafspm.architectures import Needle
+    from openalea.granap.metafspm.component import junction_rules
+
+    class NeedleAnatomies(CompositeModel):
+        initiators = (Needle, GranapAnatomy)
+        from_scale, nodes, wiring = "SubOrgan", "Compartment", junction_rules
+        parts = {"anatomy": GranapAnatomy}
+
+    scene = Scene(planting([Planting()], NeedleAnatomies, {"leaf_elements": 3, "leaf_element_length": 2e-3,
+                                                           "leaf_radius": 0.6e-3, "leaf_anatomy": {"preset": "for_needle",
+                                                                                                    "seed": 42}}))
+    data_structure = scene.populations[0].data_structure
+    green_area = data_structure.structure.property("green_area")      # on the elements, for the models reading it
+    area = np.array([green_area[int(v)] for v in data_structure.entity_ids("SubOrgan")])
+    assert area.size == 3 and np.allclose(area, 2 * np.pi * 0.6e-3 * 2e-3, rtol=1e-15)
+
+
 def test_root_growth_grows_the_listed_axes_at_each_step():
     """RootAxis's root_growth: at each step, one new segment (one NewNodes batch) at the tip of each axis listed, an
     axis listed twice two in a row, the axis' other segments farther from its tip; the plants without it do not grow;
